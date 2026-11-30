@@ -1,9 +1,7 @@
 ---
 title: Rethinking the AI-Driven Development
 date: '2026-08-15'
-description: When software executives discuss Artificial Intelligence, specifically
-  frontier Large Language Models (LLMs) and coding assistants, the conversation almost
-  always focuses on speed and tool adoption. Companies rush to…
+description: "Buying AI tools is not enough. How an engineering team's process, reviews, and estimates need to change when AI writes much of the code."
 tags:
 - AI
 - English

@@ -7,7 +7,7 @@ const latest = (await getPosts()).slice(0, 6);
 ---
 
 <Base
-  title="Yahia Ali Abusaif — Software Engineer"
+  title="Yahia Abusaif, Senior Software Engineer"
   description="Senior software engineer. End-to-end product work: requirements through design, infrastructure, backend, and frontend, then deployment and what comes after."
   current="home"
 >
@@ -45,7 +45,7 @@ const latest = (await getPosts()).slice(0, 6);
         href="mailto:yahiaali2014.ya@gmail.com?subject=Phone%20number&body=Hello%20Yahia%2C%0A%0AI%20would%20like%20your%20phone%20number.%0A"
       >Give me a call</a>
       <a class="contact-button" href="https://linkedin.com/in/yahiaabusaif" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
-      <a class="contact-button" href="https://github.com/YahiaAbusaif" target="_blank" rel="noreferrer">Checkout my GitHub</a>
+      <a class="contact-button" href="https://github.com/YahiaAbusaif" target="_blank" rel="noreferrer">Check out my GitHub</a>
       <a class="contact-button" href="https://heylink.me/yahiaali2014.ya/" target="_blank" rel="noreferrer">Learn more</a>
     </div>
     <dialog class="place-dialog" id="place-dialog">
@@ -74,17 +74,21 @@ const latest = (await getPosts()).slice(0, 6);
   <section class="section cv" aria-labelledby="skills-heading">
     <h2 id="skills-heading">Technical profile</h2>
     <ul class="skill-list">
-      <li><strong>Languages & frameworks:</strong> C# (.NET Core), Dart (Flutter), Python (Django), React, SQL</li>
-      <li><strong>Cloud & infrastructure:</strong> AWS (CDK, SQS, EventBridge, Lambda), Azure, Docker, CI/CD</li>
+      <li><strong>Languages & frameworks:</strong> C# (.NET Core), SQL, Python (Django), TypeScript, React, Dart (Flutter)</li>
+      <li><strong>Cloud & infrastructure:</strong> AWS (CDK, SQS, EventBridge, Lambda, CloudWatch), Azure, Cloudflare, Docker, CI/CD</li>
       <li>
-        <strong>Data & AI engineering:</strong> PostgreSQL, MS SQL, Entity Framework (EF), DynamoDB, Cosmos DB,
-        Redis, Azure Data Factory, ETL pipelines, LLM integration
+        <strong>Data & AI:</strong> PostgreSQL, MS SQL, Entity Framework, DynamoDB, Cosmos DB, Redis,
+        Azure Data Lake, Azure Data Factory, ETL pipelines, vector embeddings, LLM integration
+      </li>
+      <li><strong>Architecture:</strong> Domain-Driven Design, event-driven, multi-tenant SaaS, system migration, idempotency</li>
+      <li>
+        <strong>Security:</strong> Google, Microsoft, Apple, and Facebook sign-in, JWT access and refresh tokens,
+        sessions, OTP, multi-tenant RBAC, row-level security, pentest remediation, Snyk, Trivy
       </li>
       <li>
-        <strong>Systems architecture:</strong> Domain-Driven Design, event-driven, multi-tenant SaaS,
-        system migration, idempotency patterns
+        <strong>Observability & practice:</strong> Sentry, Grafana, New Relic, Kusto (KQL), Power BI, Mixpanel;
+        design docs, ADRs, RFCs, feature flags, A/B testing
       </li>
-      <li><strong>Observability & security:</strong> Grafana, New Relic, design docs, ADRs, RFCs</li>
     </ul>
   </section>
 
@@ -93,7 +97,7 @@ const latest = (await getPosts()).slice(0, 6);
 
     <article class="job">
       <div class="job-rail" aria-hidden="true">
-        <span class="job-end">Present</span>
+        <span class="job-end">Nov 2026</span>
         <span class="job-rule"></span>
         <span class="job-start">Nov 2025</span>
       </div>
@@ -102,29 +106,36 @@ const latest = (await getPosts()).slice(0, 6);
           <span class="job-role">Senior Software Engineer</span>
           <span class="job-company">Qualiphi (Cairo, Egypt)</span>
         </h3>
-        <p class="visually-hidden">Nov 2025 – Present</p>
+        <p class="visually-hidden">Nov 2025 – Nov 2026</p>
         <ul>
           <li>
-            <strong>Platform from nothing:</strong> Built the platform from nothing with the
-            business and design teams, in C#, .NET Core, Python, Django, and React. Chose the
-            architecture after comparing frameworks and cloud providers, stood up AWS with CDK,
-            and defined how the team ships, from the design document through a ticket to production.
+            <strong>Platform from nothing:</strong> Took the platform from the business need to a running
+            product. Reviewed the business plan and model with the business team to shape scope and timeline,
+            drafted the high-level architecture and worked it through with a senior architect, and set up the
+            AWS CDK infrastructure with the team: database, streams, queues, alarms, logs, and secrets.
           </li>
           <li>
-            <strong>Identity:</strong> Owned the platform's identity end to end, on the frontend,
-            backend, and infrastructure: authentication, sessions, invitations, Google and
-            Microsoft sign-in, and multi-tenant RBAC.
+            <strong>Identity and access:</strong> Designed and built the identity service end to end, on the
+            frontend, backend, and infrastructure: sign-up and onboarding, login, JWT access and refresh tokens,
+            sessions, password reset, OTP, login history, invitations, Google and Microsoft sign-in, and
+            multi-tenant RBAC with row-level security.
           </li>
           <li>
-            <strong>Product:</strong> Designed and shipped content management, one-to-one career
-            sessions, and the student profile, including claims, vector embeddings, AI generation,
-            and anti-web-scraping.
+            <strong>Product:</strong> Designed and shipped the content service (articles, videos, and courses)
+            and one-to-one career sessions with calendar, reminders, and feedback. Built the student profile with
+            the team, including claims, vector embeddings, AI generation, and anti-web-scraping.
           </li>
           <li>
-            <strong>Legacy product:</strong> Mentored the junior engineers on a legacy product of
-            more than 10 per-tenant branches and brought it to a state they could manage. The
-            older product and the new platform together support 40k+ users across
-            multiple tenants.
+            <strong>Two pods:</strong> Worked across both pods, the new platform and a legacy product split into
+            more than 10 per-tenant branches, and led each at different stages. Mentored the junior engineers on
+            the legacy product until they could run it themselves, and guided the engineer who moved its branches
+            to one CI/CD pipeline, from the plan to how we validated it. The older product and the new platform
+            together support 40k+ users across multiple tenants.
+          </li>
+          <li>
+            <strong>Engineering practice:</strong> Introduced the design-document practice and wrote how the team
+            ships, from a ticket through review to staging and production. Reviewed designs and code, and added
+            Snyk and Trivy security checks next to Sentry and CloudWatch alarms.
           </li>
         </ul>
       </div>
@@ -156,42 +167,40 @@ const latest = (await getPosts()).slice(0, 6);
 
     <article class="job">
       <div class="job-rail" aria-hidden="true">
-        <span class="job-end">July 2025</span>
+        <span class="job-end">Jul 2025</span>
         <span class="job-rule"></span>
         <span class="job-start">May 2024</span>
       </div>
       <div class="job-main">
         <h3>
           <span class="job-role">Software Engineer</span>
-          <span class="job-company">Microsoft (Cairo, Egypt)</span>
+          <span class="job-company">Microsoft, AI and Search (Cairo, Egypt)</span>
         </h3>
-        <p class="visually-hidden">May 2024 – July 2025</p>
+        <p class="visually-hidden">May 2024 – Jul 2025</p>
         <ul>
           <li>
-            <strong>Distributed systems optimization:</strong> Architected a centralized
-            orchestration layer to replace a legacy "pull-and-discard" model where 500k+
-            domain payloads were redundantly processed by downstream services, resulting in
-            a 90% reduction in unnecessary data I/O and eliminating massive cloud compute waste.
+            <strong>Pipeline orchestration:</strong> Replaced a legacy pull-and-discard model, where downstream
+            services each re-processed 500k+ domain payloads, with one central orchestration layer. Cut unnecessary
+            data I/O by 90%, and the compute cost with it.
           </li>
           <li>
-            <strong>Cross-org leadership & SLA definition:</strong> Investigated and overhauled
-            a failing operational SLA by defining a mathematical priority-tiering system for
-            a 500k+ domain ecosystem. Drove cross-organizational alignment across multiple
-            teams to adopt the new priority streams, reducing P0/P1 domain processing time
-            from 3-5 days to under 6 hours, and boosting the editorial team's throughput by
-            600% (from 11 to 80+ domains/week).
+            <strong>Priority and SLA workstream:</strong> Investigated a failing operational SLA and designed a
+            weighted priority-tiering model for 500k+ domains. Aligned several teams on the new priority streams:
+            P0/P1 processing went from up to 5 days to under 6 hours, and editorial throughput from 11 to 80+
+            domains a week.
           </li>
           <li>
-            <strong>Data engineering for AI:</strong> Built the automated data ingestion and
-            feature-generation pipelines to power a new LLM-based domain classification model.
-            Integrated cross-org data feeds and web scraping tools to continuously feed the
-            model, diverting traffic from manual review.
+            <strong>Data for AI:</strong> Built the Python data ingestion and feature pipelines for an LLM-based
+            domain classification model, fed from cross-org data and web scraping, to move work away from manual review.
           </li>
           <li>
-            <strong>Real-time observability:</strong> Transformed operational visibility by
-            migrating a rigid, batch-processed daily dashboard to an intuitive, near real-time
-            (hourly) analytics platform. Leveraged Kusto (KQL), Cosmos DB, Scope (Data Lake),
-            and Power BI to accelerate cross-team decision-making and SLA tracking.
+            <strong>Near real-time reporting:</strong> Moved a batch daily SLA dashboard to hourly reporting with
+            Kusto (KQL), Cosmos DB, Scope (Azure Data Lake), and Power BI, so teams could track the SLA during the day.
+          </li>
+          <li>
+            <strong>Partner APIs:</strong> Turned partner technical requirements into API specifications and worked
+            with internal and external partners to deliver agentic web features. Took part in design and code
+            reviews for the AI Search services.
           </li>
         </ul>
       </div>
@@ -199,47 +208,49 @@ const latest = (await getPosts()).slice(0, 6);
 
     <article class="job">
       <div class="job-rail" aria-hidden="true">
-        <span class="job-end">May 2024</span>
+        <span class="job-end">Apr 2024</span>
         <span class="job-rule"></span>
-        <span class="job-start">Dec 2021</span>
+        <span class="job-start">Jan 2022</span>
       </div>
       <div class="job-main">
         <h3>
           <span class="job-role">Senior Software Engineer / Software Engineer II / Software Engineer I</span>
           <span class="job-company">Sahl (Giza, Egypt)</span>
         </h3>
-        <p class="visually-hidden">Dec 2021 – May 2024</p>
+        <p class="visually-hidden">Jan 2022 – Apr 2024</p>
         <ul>
           <li>
-            <strong>System scale-up:</strong> Engineered backend and mobile systems to support
-            a 40x transaction volume growth, scaling from 2.5k to 100k daily transactions,
-            also 16% conversion lift from performance and UX.
+            <strong>Scale-up:</strong> Built the backend and mobile systems that carried 40x transaction growth,
+            from 2.5k to 100k a day, and boosted conversion by about 16%.
           </li>
           <li>
-            <strong>Release management & stability:</strong> Owned the mobile app release
-            lifecycle. Enforced a strict Feature-Flag deployment strategy, eliminating
-            sprint-killing hot-fixes and enabling risk-free rollouts, and data-driven A/B testing.
+            <strong>Release management:</strong> Owned the mobile release lifecycle and was the gatekeeper of the
+            mobile repo and its engineering standards. Moved releases to feature flags, which cut emergency
+            hot-fixes and made A/B testing part of each rollout.
           </li>
           <li>
-            <strong>Fintech integrations:</strong> Spearheaded complex integrations with major
-            telecoms (Vodafone, Orange) and various SMBs, navigating unreliable third-party
-            documents and APIs.
+            <strong>Telecom and bill-payment integrations:</strong> Designed and built integrations with major
+            telecoms (Vodafone, Orange), electricity companies, and other bill-payment providers, and plugged them
+            into the existing payment and retry flow.
           </li>
           <li>
-            <strong>Notification microservice:</strong> Architected a decoupled C# .NET/AWS SQS
-            microservice to process millions of push and in-app notifications, supporting
-            advanced capabilities like batch sending, scheduling, and in-app deep linking.
+            <strong>Notification service:</strong> Designed and built a decoupled C# .NET and AWS service that sends
+            millions of push and in-app notifications, with batching, scheduling, and in-app deep links.
           </li>
           <li>
-            <strong>Observability & analytics:</strong> Built a custom Flutter event-orchestration
-            layer to unify mobile analytics (Mixpanel, GA, FBA), bridging the gap between
-            engineering and business by training PMs and Marketing on data-driven decision-making.
+            <strong>Product analytics:</strong> Defined the analytics events across the mobile app and built two
+            Flutter layers: one that collects the events in the app, and one that sends them to Segment, Google
+            Analytics, Facebook Ads, and Mixpanel. Trained PMs and Marketing to use the data in their decisions.
           </li>
           <li>
-            <strong>Team leadership:</strong> Acted as a core technical leader alongside the L8
-            Director, sharing responsibilities for driving sprint planning, managing OKR
-            alignment, handling cross-functional syncs, and conducting technical
-            interviews/onboarding.
+            <strong>Mobile foundations:</strong> Built Google, Apple, and Facebook sign-in, password recovery, and
+            account deletion; deep-link navigation, global state, and a shared design system; refactoring, package
+            migrations, and test coverage on legacy code.
+          </li>
+          <li>
+            <strong>Team leadership:</strong> Shared management duties with the Software Development Manager:
+            sprint planning, team syncs, technical interviews, and onboarding. Took part in 24/7 on-call rotations
+            for production incidents.
           </li>
         </ul>
       </div>
@@ -283,6 +294,21 @@ const latest = (await getPosts()).slice(0, 6);
 
     <article class="job">
       <div class="job-rail" aria-hidden="true">
+        <span class="job-end">Present</span>
+        <span class="job-rule"></span>
+        <span class="job-start">2022</span>
+      </div>
+      <div class="job-main">
+        <h3>
+          <span class="job-role">Engineering writing</span>
+        </h3>
+        <p class="visually-hidden">2022 – Present</p>
+        <p class="job-blurb">Write and publish essays on software engineering, <a href="/blog/">here on this site</a>.</p>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-rail" aria-hidden="true">
         <span class="job-end">2019</span>
         <span class="job-rule"></span>
         <span class="job-start">2016</span>
@@ -291,9 +317,9 @@ const latest = (await getPosts()).slice(0, 6);
         <h3>
           <span class="job-role">ACM ICPC Training</span>
         </h3>
-        <p class="visually-hidden">2016–2019</p>
+        <p class="visually-hidden">2016 – 2019</p>
         <p class="job-blurb">
-          Ranked 37th out of 165 in ACM ECPC 2018, advanced to ACPC finals (C++).
+          Ranked 37th of 165 in ACM ECPC 2018 and advanced to the ACPC finals (C++).
         </p>
       </div>
     </article>
@@ -306,9 +332,9 @@ const latest = (await getPosts()).slice(0, 6);
       </div>
       <div class="job-main">
         <h3>
-          <span class="job-role">Teacher at Dumah Al-Jandal Charitable Org</span>
+          <span class="job-role">Teacher at Dumah Al-Jandal Charitable Organization</span>
         </h3>
-        <p class="visually-hidden">2009–2015</p>
+        <p class="visually-hidden">2009 – 2015</p>
         <p class="job-blurb">Led weekly 8-hour sessions for ~30 students.</p>
       </div>
     </article>
@@ -318,8 +344,7 @@ const latest = (await getPosts()).slice(0, 6);
     <h2 id="recs-heading">Recommendations</h2>
     <p>
       Available on
-      <a href="https://linkedin.com/in/yahiaabusaif/details/recommendations" target="_blank" rel="noreferrer">LinkedIn</a>
-      — including a Microsoft engineering manager and Sahl / Microsoft teammates.
+      <a href="https://linkedin.com/in/yahiaabusaif/details/recommendations" target="_blank" rel="noreferrer">LinkedIn</a>, including a Microsoft engineering manager and Sahl / Microsoft teammates.
     </p>
   </section>
 </Base>

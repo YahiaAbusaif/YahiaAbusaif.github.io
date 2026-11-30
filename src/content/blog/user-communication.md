@@ -1,9 +1,7 @@
 ---
 title: The Art of Effective Business Communication
 date: '2024-01-02'
-description: In today's digital age, businesses have access to a multitude of communication
-  channels. But with so many options, reaching and engaging existing users can feel
-  like navigating a crowded marketplace. This article delves…
+description: "How a business can talk to its users through notifications, messages, and email, and how to measure what works with A/B testing."
 tags:
 - Data-analysis
 - Design-Principles

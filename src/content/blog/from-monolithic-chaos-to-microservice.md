@@ -1,9 +1,7 @@
 ---
 title: From Monolithic Chaos to Microservice Over-Engineering
 date: '2025-11-10'
-description: There’s a lot of talk about software architecture, especially around
-  which is better, Monolithic vs Microservice First, let's have it as a simple definition
-  (while it will not be accurate for now) Monolithic system…
+description: "Monolith or microservices: the real problems each one solves and creates, and why good engineering matters more than the architecture label."
 tags:
 - Design-Principles
 - English

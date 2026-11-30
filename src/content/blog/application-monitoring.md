@@ -1,15 +1,19 @@
 ---
 title: Software monitoring
 date: '2022-10-21'
-description: Server-side monitoring Mainly it is the most essential monitoring you
-  will need to handle because it contains all critical things like databases, security
-  methods, business logic ... etc. there are different types of…
+description: In real-life applications, debugging is rarely an option. What to monitor on the server side and the client side, and why.
 tags:
 - English
 - General
 - Programming
 sourceUrl: https://yaaabuthoughts.blogspot.com/2022/10/application-monitoring.html
 ---
+
+#### How to Debug Production Code?
+
+In real-life applications most of the time debugging will not be an option, developers will need data about what happened, when, and where, debugging an application with many flows and states will take forever until found a bug, also sometimes these bugs fixes contain non-technical part (for example refund for orders that failed to deliver).
+
+Application monitoring is divided into two parts: server-side and client-side.
 
 ### Server-side monitoring
 

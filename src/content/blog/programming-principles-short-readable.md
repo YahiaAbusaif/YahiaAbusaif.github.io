@@ -1,9 +1,7 @@
 ---
-title: 'Programming Principles: Short readable function -> better Debuging'
+title: 'Programming Principles: Short readable function -> better Debugging'
 date: '2025-10-24'
-description: The longer you spend writing or reading code, the more you’ll realize
-  how true this is. A long function isn’t readable, even if you use perfect variable
-  names and have a clear logic flow. A long class isn’t readable…
+description: "Short, focused functions are the simplest principle to apply, and they make code easier to read, reuse, and debug."
 tags:
 - Design-Principles
 - English

@@ -1,9 +1,7 @@
 ---
 title: Fresh Start
 date: '2022-08-24'
-description: 'I am Yahia Ali Abusaif, a computer engineer and a former teacher. I
-  want to make a fresh start here on what this blog is about. Here is more information
-  about me: I am an Arabian Muslim man who lived in Saudi Arabia and…'
+description: "Why I started this blog, a little about me, and what I plan to write about."
 tags:
 - English
 - General

@@ -1,9 +1,7 @@
 ---
 title: Multi-tenant pattern in SaaS platform
 date: '2026-07-20'
-description: In the last year, I had the chance to work on an interesting problem
-  for a SaaS platform that serves as a B2B2C platform (business-to-business-to-customers).
-  mainly, where you sell the platform to large entities that…
+description: "Three ways to isolate tenant data in a SaaS platform, their trade-offs, how to handle shared data, and when multi-tenancy is the wrong choice."
 tags:
 - Design-Principles
 - English

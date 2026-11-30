@@ -1,9 +1,7 @@
 ---
 title: Let the Docs Do the Talking
 date: '2024-01-12'
-description: Years Ago when I was a student, I really hated anything related to the
-  Documentation process, at that time I have a bad idea about it. In the collage days
-  most time teams who working on the same project be like 4…
+description: "Why written documents beat chats and meetings for team communication, when to write one, and what makes a document good."
 tags:
 - English
 - General

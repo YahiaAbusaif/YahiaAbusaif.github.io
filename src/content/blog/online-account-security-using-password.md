@@ -1,9 +1,7 @@
 ---
 title: Account Security using Password
 date: '2022-09-02'
-description: In this article, I will talk about the first and the oldest security
-  method, the password as this article will be part of a series of articles about
-  account security methods and why we hear the word "Password-less" more…
+description: "Why passwords are the weakest part of account security today, and why the industry keeps talking about going password-less."
 tags:
 - English
 - Programming

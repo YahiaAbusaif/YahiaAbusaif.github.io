@@ -1,9 +1,7 @@
 ---
 title: Interviewing in the Age of AI
 date: '2025-07-10'
-description: One thought I’ve been wanting to talk about for a while is how hiring
-  should change now that AI is changing everything around us including how people
-  apply and how companies hire. A Quick Look Back A few years back,…
+description: "AI changed how people apply and how companies screen. Why old interview methods no longer find the right people, and what should change."
 tags:
 - AI
 - English

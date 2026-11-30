@@ -1,9 +1,7 @@
 ---
 title: Assume Breach
 date: '2023-02-20'
-description: Assume Breach is a mindset, mentality, or group of questions that target
-  minimizing the damage of any cyber-attack if happened. The original mindset for
-  security is to prevent any outer attack, on another side, AB looks…
+description: "Assume Breach is a security mindset: plan for the attacker who already got in, and ask the questions that limit the damage."
 tags:
 - English
 - Programming
