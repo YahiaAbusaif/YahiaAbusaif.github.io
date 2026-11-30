@@ -1,9 +1,7 @@
 ---
 title: Technical Design Document
 date: '2025-09-01'
-description: In software development, we often move fast (especially in agile environments).
-  But moving fast doesn’t mean skipping structure. One of the most important tools
-  to ensure alignment, clarity, and quality is the Technical…
+description: "Why every developer should write a technical design document, and the three sections a good one needs: the problem, the solution, and the plan."
 tags:
 - Design-Principles
 - English

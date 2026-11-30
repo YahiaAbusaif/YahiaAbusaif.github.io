@@ -1,9 +1,7 @@
 ---
 title: 'Design Principles: Encapsulation'
 date: '2022-10-14'
-description: I love to talk about one important concept that is easy to apply but
-  greatly improves code readability and makes the code easy to manipulate in future
-  Encapsulation. The Encapsulation design Principal idea is simple:…
+description: "Encapsulation in one idea: keep the code that changes away from the code that does not, and future changes get easier."
 tags:
 - Design-Principles
 - English

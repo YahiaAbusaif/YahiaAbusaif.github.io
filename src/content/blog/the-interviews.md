@@ -1,9 +1,7 @@
 ---
 title: Fresh Interviews
 date: '2023-07-02'
-description: The interview isn't a simple process as there is a question, if you answer
-  it correctly "You pass" or else "You failed", while part of that is true, but it's
-  not as simple as that, good interviews have many things that…
+description: "What I learned from running technical interviews: how candidates are judged, the common mistakes, and how to prepare."
 tags:
 - English
 - General

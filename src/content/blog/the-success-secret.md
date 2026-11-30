@@ -1,9 +1,7 @@
 ---
 title: The Success Secret
 date: '2022-09-18'
-description: This small article is about a hot topic that has many discussions in
-  the social media "The way to success". For the last few months, I skip several books
-  that talk about different topics (most of them have many…
+description: "Why most advice on success is survivorship bias, and why there is no single secret that works for everyone."
 tags:
 - English
 - Self-Improvement

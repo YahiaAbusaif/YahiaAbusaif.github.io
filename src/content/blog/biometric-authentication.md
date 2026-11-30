@@ -1,9 +1,7 @@
 ---
 title: Biometric Authentication
 date: '2022-10-08'
-description: Let's talk about one of the recent sign-in methods that became popular
-  recently, the Biometric login which includes fingerprint, face id, voice recognition,
-  and other methods, but mainly let's talk about the most secure…
+description: "How fingerprint login works on phones, why it is safer than face or voice, and how online services use it without storing your fingerprint."
 tags:
 - English
 - Programming

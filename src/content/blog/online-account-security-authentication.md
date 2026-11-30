@@ -1,9 +1,7 @@
 ---
 title: Authentication Tokens
 date: '2022-09-08'
-description: In the last Article, I discussed the password method to identify the
-  user, before diving deep into the other methods I want to discuss the authentication
-  token. After the user login and the system recognize him, it will…
+description: "How authentication tokens work after login: sessions versus tokens, what a token holds, how to revoke it, and the main token types."
 tags:
 - English
 - Programming

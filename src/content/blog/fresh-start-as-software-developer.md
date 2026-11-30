@@ -1,9 +1,7 @@
 ---
 title: Starting Your Career
 date: '2024-07-05'
-description: What Fresh Software Developers Should Know Early in Their Careers In
-  this article, I share my perspective on what fresh software developers should understand
-  in their early career. This viewpoint comes from my…
+description: "What a new software developer should learn early: OOP, design patterns, SOLID, legacy code, teamwork, testing, and how teams deliver."
 tags:
 - English
 - General

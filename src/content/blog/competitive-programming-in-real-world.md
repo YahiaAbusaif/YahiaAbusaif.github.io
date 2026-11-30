@@ -1,9 +1,7 @@
 ---
 title: Competitive Programming
 date: '2022-08-25'
-description: 'One of the old topics I wanted to talk about is Algorithms, first, let''s
-  define some words to be on the same page - Algorithms and Data structure: both are
-  knowledge based on Mathematics and computer science, and both…'
+description: "Where competitive programming helps in real work and where it misleads you, from clean code versus optimized code to how complexity behaves in practice."
 tags:
 - English
 - Problem-Solving

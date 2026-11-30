@@ -1,9 +1,7 @@
 ---
 title: SDKs
 date: '2023-04-29'
-description: SDKs refer to the software development kit. It is generally ready-to-use
-  code published as a package that you can install and use with a tiny effort. There
-  are many use cases for that, for example, when you implement a…
+description: "What SDKs and packages are, how semantic versioning works, and how package managers resolve dependency versions."
 tags:
 - English
 - Programming

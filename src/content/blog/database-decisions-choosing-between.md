@@ -1,9 +1,7 @@
 ---
 title: Choosing Between Relational, Document, and Graph Models
 date: '2024-10-05'
-description: Choosing the right database is one of the most critical decisions in
-  system architecture. Whether you're dealing with structured or unstructured data,
-  normalized or denormalized data, the choice you make will affect…
+description: "How to choose between relational, document, and graph databases, with the questions to ask about your data and access patterns."
 tags:
 - Design-Principles
 - English

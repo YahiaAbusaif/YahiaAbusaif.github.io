@@ -1,9 +1,7 @@
 ---
 title: Off-Topic in Software Engineering
 date: '2025-07-04'
-description: Although I’ll focus mainly on software engineers in this post, what I’m
-  saying applies just as much to data scientists, data engineers, QA, DevOps, and
-  honestly anyone working in tech. While talking with fresh or junior…
+description: "Why topics that look off-topic for your daily work, like how the internet or an OS works, still pay off later in your career."
 tags:
 - Design-Principles
 - English

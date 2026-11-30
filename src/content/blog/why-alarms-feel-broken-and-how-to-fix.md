@@ -1,9 +1,7 @@
 ---
 title: Why Alarms Feel Broken and How to Fix Them
 date: '2025-06-01'
-description: 'I love talking about common myths in software engineering, and here’s
-  the first one: alarms. The purpose of alarms is simple, visibility without manual
-  checks. Instead of fetching data, the system pushes alerts when…'
+description: "Why alarms frustrate both managers and on-call engineers, and practical rules for priority levels that make alerts useful again."
 tags:
 - English
 - Programming

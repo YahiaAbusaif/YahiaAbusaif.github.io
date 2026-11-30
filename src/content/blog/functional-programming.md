@@ -1,9 +1,7 @@
 ---
 title: Functional Programming
 date: '2022-12-03'
-description: While OOP has dominated the programming scene for years, the term "Functional
-  Programming" is back to life lately to solve some of OOP's problems, so let's talk
-  about it. What is Functional Programming? The main concept…
+description: "What functional programming is, how it separates state from logic, and where it makes code easier to test and reason about than OOP."
 tags:
 - Design-Principles
 - English
