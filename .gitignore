@@ -5,5 +5,3 @@ dist/
 .env
 .env.*
 .cursor/
-job-mail/*.json
-job-mail/*.csv
