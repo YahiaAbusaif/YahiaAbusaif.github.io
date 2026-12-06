@@ -1,5 +1,5 @@
 ---
-title: SDKs
+title: 'SDKs, Semantic Versioning, and How Package Managers Pick a Version'
 date: '2023-04-29'
 description: "What SDKs and packages are, how semantic versioning works, and how package managers resolve dependency versions."
 tags:

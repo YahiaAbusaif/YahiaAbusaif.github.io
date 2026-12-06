@@ -1,5 +1,5 @@
 ---
-title: Software monitoring
+title: 'Software Monitoring: What to Watch on the Server and the Client'
 date: '2022-10-21'
 description: In real-life applications, debugging is rarely an option. What to monitor on the server side and the client side, and why.
 tags:
