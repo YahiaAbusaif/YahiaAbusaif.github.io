@@ -1,5 +1,5 @@
 ---
-title: Functional Programming
+title: 'Functional Programming: Separating State From Logic'
 date: '2022-12-03'
 description: "What functional programming is, how it separates state from logic, and where it makes code easier to test and reason about than OOP."
 tags:

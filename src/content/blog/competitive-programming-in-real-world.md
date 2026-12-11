@@ -1,5 +1,5 @@
 ---
-title: Competitive Programming
+title: 'Competitive Programming in Real Work: Where It Helps and Where It Misleads'
 date: '2022-08-25'
 description: "Where competitive programming helps in real work and where it misleads you, from clean code versus optimized code to how complexity behaves in practice."
 tags:
