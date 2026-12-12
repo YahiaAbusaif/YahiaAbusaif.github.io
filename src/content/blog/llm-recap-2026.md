@@ -56,7 +56,11 @@ Before reaching for it, try the cheaper steps in order:
 
 ### LLM or a small model
 
-Not every problem needs an LLM. If the output is a label, a number, or a yes or no from well-defined inputs (ticket routing, fraud flags), a classic classifier is usually cheaper, faster, more predictable, and easier to explain. An LLM earns its place when the input is free text, the task needs language understanding or generation, or the requirements keep changing. A path I like: prototype with an LLM to learn what the task really is, and if it turns out to be a stable classification, train a small model on the labels the LLM produced.
+Not every problem needs a full LLM. If the output is a label, a number, or a yes or no from well-defined inputs (ticket routing, fraud flags), a classic classifier is usually cheaper, faster, more predictable, and easier to explain. An LLM earns its place when the input is free text, the task needs language understanding or generation, or the requirements keep changing.
+
+A rule of thumb we used at Microsoft: an LLM can do anything a small model can do. So if the question is "can machine learning solve this at all?", try an LLM first as a proof of concept. If the output is good, you can then train a small model on the LLM's labels to cut the cost. If the output is bad, you did not spend much time or effort, and you learned early that a small model is unlikely to solve it either.
+
+There is also a middle option. Some models, like [Jev AI](https://jevai.net/), are built to read free text, even long text, but return only structured output for classification, scoring, and routing: a single number, a decision, true or false. They are much cheaper and faster than a normal LLM, and unlike a classic classifier they do not need a fixed set of inputs. Their limit is on the output side. One practice I saw: in a software factory that uses many models, such a model chooses the model before the task starts. Instead of running a big model and burning tokens, you give the small one the task, the options, and the criteria, and it returns one value, the model to use.
 
 ## Where we have only workarounds
 
@@ -157,10 +161,60 @@ To be honest, I am tired of this question, and many people I talk to are tired t
 
 Public benchmarks should help here, and I do not fully trust them. There is some truth in them: a large, strong model does score above a small one from the same family. But we all see models that score higher than others on public leaderboards and then feel weaker when you use them for real work. They are still strong, just not better. This is older than LLMs, and it happened with hardware benchmarks too. Some companies focus on scoring higher instead of building a better model. Benchmark questions also leak into training data, which inflates scores ([survey](https://arxiv.org/abs/2406.04244)), and popular leaderboards can be gamed by testing many private versions and publishing only the best ([The Leaderboard Illusion](https://arxiv.org/abs/2504.20879)). A benchmark is a way to measure. Once it becomes the goal, it stops measuring.
 
-What I do today is small: keep a private evaluation set of 50 to 200 real examples from my own task, and test a new model only when it claims to improve something I care about. Pick the smallest model that meets the quality, speed, cost, and privacy needs, and stay with it until there is a measured reason to move. That is a procedure, not an answer. And it needs an evaluation set, which brings us back to the evaluation problem above.
+What I do today is not scientific. I follow some people who test new models as they come out, and I give every release a buffer of a few weeks, because some people will hype anything. If the hype is still there after that, I try the model on some of my tasks and check the output by hand: trial and error, checking the cost, checking the quality. Until the evaluation problem above is solved, I believe this will stay one of the biggest challenges for AI products.
+
+### The strongest model is not the goal
+
+Another common assumption is that if a model is better, we should use it everywhere. I totally disagree. If a task is small and does not need much power, why use a frontier model for it? If a model that costs $1 does the task, and a stronger one costs $20 and gives about the same result for this task, you pay 20 times more for nothing. That breaks the business and its margins. You end up serving an overpriced product, and people will stop using it later.
+
+Some fields, like programming or image generation, do want a stronger model every time. However, for production systems that sell AI features, what matters more is a competitive price with competitive quality. As product engineers, we are less interested in one model that can solve everything, and more interested in the small model that is very good and very cheap for our specific problem.
+
+So the real question is where the sweet spot is: the minimum price for the quality you need. Quality goes up with price, but not in a straight line, and not the same way for every task. For a simple task, a $1 model may give 99% accuracy, and moving to a $10 model gives 99.1%. That is not worth it. For a harder task, moving from a 1 cent model to a 2 cent model may double the quality. That is clearly worth it. And each price point is not one number but a range, because at the same price there are stronger and weaker models.
+
+<figure>
+<svg viewBox="0 0 640 440" role="img" aria-label="Illustration: quality against cost per task for a simple task and a harder task. The simple task reaches about 99 percent quality at low cost and then flattens. The harder task stays low and then jumps. Each line is a band, because models at the same price differ." style="width:100%;height:auto;font-family:var(--sans);font-size:14px">
+<text x="70" y="16" style="fill:var(--ink)">Simple task: after the breaking point, 10x the cost buys almost nothing</text>
+<g transform="translate(0,30)">
+<g style="stroke:var(--line);stroke-width:1">
+<line x1="70" y1="30" x2="610" y2="30"/><line x1="70" y1="117" x2="610" y2="117"/><line x1="70" y1="204" x2="610" y2="204"/><line x1="70" y1="291" x2="610" y2="291"/>
+<line x1="70" y1="320" x2="610" y2="320" style="stroke:var(--muted)"/><line x1="70" y1="30" x2="70" y2="320" style="stroke:var(--muted)"/>
+</g>
+<g style="fill:var(--muted)">
+<text x="60" y="34" text-anchor="end">100%</text><text x="60" y="121" text-anchor="end">70%</text><text x="60" y="208" text-anchor="end">40%</text><text x="60" y="295" text-anchor="end">10%</text>
+<text x="70" y="340" text-anchor="middle">1 cent</text><text x="205" y="340" text-anchor="middle">10 cents</text><text x="340" y="340" text-anchor="middle">$1</text><text x="475" y="340" text-anchor="middle">$10</text><text x="610" y="340" text-anchor="end">$100</text>
+<text x="340" y="362" text-anchor="middle">Cost per task (log scale)</text>
+<text x="18" y="175" text-anchor="middle" transform="rotate(-90 18 175)">Output quality</text>
+</g>
+<polygon points="70,131.5 205,53.2 340,31.5 475,31.5 610,30.9 610,37.8 475,40.2 340,46 205,93.8 70,189.5" style="fill:var(--accent);opacity:0.22"/>
+<polyline points="70,160.5 205,73.5 340,38.7 475,35.8 610,34.4" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>
+<polygon points="70,259.1 205,218.5 340,111.2 475,59 610,47.4 610,82.2 475,105.4 340,180.8 205,276.5 70,293.9" style="fill:#c0703a;opacity:0.22"/>
+<polyline points="70,276.5 205,247.5 340,146 475,82.2 610,64.8" style="fill:none;stroke:#c0703a;stroke-width:2.5;stroke-dasharray:7 4"/>
+<circle cx="340" cy="38.7" r="5" style="fill:var(--accent)"/>
+<text x="215" y="305" style="fill:#c0703a">Harder task: one price step can double quality</text>
+</g>
+<g transform="translate(70,432)" style="fill:var(--ink)">
+<line x1="0" y1="-4" x2="24" y2="-4" style="stroke:var(--accent);stroke-width:2.5"/><text x="30" y="0">Simple task</text>
+<line x1="140" y1="-4" x2="164" y2="-4" style="stroke:#c0703a;stroke-width:2.5;stroke-dasharray:7 4"/><text x="170" y="0">Harder task</text>
+<text x="290" y="0" style="fill:var(--muted)">Band = models at the same price</text>
+</g>
+</svg>
+<figcaption>An illustration of the idea, not measured data.</figcaption>
+</figure>
+
+Finding that point for your own task needs, again, a way to measure quality.
+
+### Software factories
+
+The software factory idea is very related to the same questions of quality and cost. The idea is a pipeline where LLM agents take a task through code, review, tests, and deployment, with metrics on top. It promises faster development and less friction in code review and deployment. I believe it is one of the next stages we will move to, but not necessarily in the shape that is presented today.
+
+Why? Because most of what I see is about how to make the LLM do more and more of the work. Few people focus on the other factors: the cost, the dependencies it pulls in, and the code structure it leaves behind. Yes, development will be quicker. However, can we measure the quality, the cost, and the number of incidents of what the factory produces? I have not seen a convincing answer yet.
+
+One thing I keep hearing, and I agree with it: an LLM can do 90% of the work right today. That is great, and 95% or 99% is even better. But the real issue is how we detect the rest. Until it is 100%, we still need manual review and manual evaluation, because we do not know which part is the wrong part. Software factories add verification steps, tests, and reviewer agents to push that percentage up, and that helps. Still, I am not sure yet how we can let the LLM run the whole cycle end to end.
+
+Some products can accept that risk. If your product is not in a critical field, it may be fine that some of the code or structure comes out wrong and gets fixed later. In other fields, that percentage is critical. If something goes wrong, millions or billions of dollars can be lost, or lives can be at risk, and safety and security come first. There, even 1% wrong is not affordable. So before we trust a factory with the whole cycle, we need what this whole post keeps coming back to: a way to measure the quality of what it produces.
 
 ## What I take from this
 
 The basics have good answers, and they share one pattern: start with the simplest tool, and add RAG, fine-tuning, or a bigger model only when measurements justify it. The problems with workarounds come down to one principle: do not ask the model to police itself. Put access control, grounding checks, and deduplication in code that the model cannot talk its way around.
 
-The open problems are open for the same reason: we still cannot measure the quality of LLM output well. Token budgets, the input and output balance, model choice, and production evaluation all wait on that. These are the questions I am taking into 2027. If you have answers to any of them, I would like to hear them.
+The open problems are open for the same reason: we still cannot measure the quality of LLM output well. Token budgets, the input and output balance, model choice, production evaluation, and trusting a software factory end to end all wait on that. These are the questions I am taking into 2027. If you have answers to any of them, I would like to hear them.
