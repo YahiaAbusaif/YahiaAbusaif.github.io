@@ -1,7 +1,7 @@
 ---
 title: '2026 LLM recap: what we have solved, and what we have not'
 date: '2026-12-12'
-description: "My 2026 LLM recap: the problems that have good answers, the ones with only workarounds, and the ones still open."
+description: "My 2026 LLM recap: the basics every engineer should know, the problems with only workarounds, and the ones the industry has not solved yet."
 tags:
 - AI
 - English
@@ -9,143 +9,158 @@ tags:
 - Problem-Solving
 ---
 
-This is my 2026 recap of working with LLMs. Over the year I kept meeting the same questions, in design reviews and in job interviews. Why do we need MCP when we have APIs? How do you evaluate text output? Will RAG fill the context window? Is a million tokens for one task too many? Some of them I had met before from the production side, when I worked on LLM classification data pipelines at Microsoft.
+In 2026, building with LLMs became normal engineering work. Adding RAG to a product, connecting an assistant to tools with MCP, or fine-tuning a small model are not research projects anymore. They have good, well-known answers, and I believe every engineer should know them.
 
-Some of these now have good answers. Some have workarounds I only partly trust. A few have no answer that I know of. I sorted them that way, and one pattern kept showing up: most of the unanswered ones are the same problem in disguise. We do not know how to measure the quality of what an LLM produces. Without that, we cannot tell if a prompt change helped, if a token bill is fair, or if a smaller model would have been enough.
+However, once an LLM runs in production as a service, the hard questions start. Is this output actually good? How much should the model be allowed to see and do? Why did this task cost a million tokens? Which of the many models released this month should we use? For most of these we have workarounds at best, and for some, the industry has no answer at all yet.
 
-This post is my map, not a survey of the field. It is what I have seen, what I would do today, and what I am still stuck on.
+When I put them side by side, most of the open ones turn out to be the same problem: we still do not know how to measure the quality of what an LLM produces.
 
-## Where we have good answers
+This post is my recap of the year in three parts: the basics with good answers, the problems with only workarounds, and the ones nobody has solved yet. These are also the questions you will meet most when you work with LLMs or interview for a role that touches them. Some of them I first met from the production side, when I worked on LLM classification data pipelines at Microsoft.
 
-### RAG and the context window
+## The basics: things with good answers
 
-The worry is simple: if I inject a large internal portal into the prompt, I will fill or exceed the context window. RAG exists so that you never do that. The answer is to retrieve narrowly and enforce a budget.
+### The context window
 
-- Split documents into chunks of roughly 200 to 800 tokens, along headings and paragraphs.
-- Retrieve a few dozen candidates with hybrid search (keyword plus vector), rerank them, and keep only the top 3 to 8.
-- Cap the retrieved text at a fixed budget, for example 3 to 4k tokens.
-- Filter by metadata (department, date, document type) before searching, and rewrite vague queries first.
-- Summarize old conversation turns instead of resending them.
+An LLM does not remember anything between calls. Everything it knows about your task, it reads from the text you send it in that call: the instructions, the conversation so far, any documents, and its own answer as it writes it. The context window is the maximum amount of that text, measured in tokens (pieces of words, roughly three quarters of a word each in English).
 
-One thing surprised me: more context is not better context. Models can lose details buried in the middle of a long prompt, so a tighter context often improves the answer, not only the bill.
+Windows today are large, hundreds of thousands of tokens or more. However, large does not mean free. You pay for every token you send, a longer prompt is slower, and models can lose details buried in the middle of a long prompt. So more context is not always better context. A short, focused prompt often gives a better answer and a smaller bill.
 
-### MCP versus plain APIs
+### RAG
 
-I get this one a lot: an API with good documentation should be enough, so why do we need a new term? The difference is the consumer. An API is written for a developer who reads the docs once and hard-codes the integration. MCP is written for an agent that has to discover and use tools at runtime.
+RAG (retrieval-augmented generation) is how you let a model answer from your own data without sending all of it. You store your documents in a searchable form. When a question comes, you search for the few pieces that are relevant, and you put only those pieces in the prompt with the question. The model then answers from that text.
 
-An MCP server describes its own tools, with schemas and purpose, in a form a model can read. Each service builds one server and each AI app builds one client, so you stop writing a custom connector for every pair. Tool calls and errors use one message format, and remote servers share one optional authorization model based on OAuth 2.1. Local servers still take their credentials from the environment.
+The common worry is that RAG will fill the context window. It will not, if it is done right, because RAG exists exactly to avoid that:
 
-MCP does not replace APIs. Most servers are thin wrappers around an existing one, the way USB-C standardizes the plug and not the device. The catch is that tool descriptions cost context, and too many tools make the model pick the wrong one. A few well-described, task-shaped tools beat a mirror of your whole API.
+- Split documents into small chunks (a few hundred tokens), along headings and paragraphs.
+- Search with both keywords and meaning (vector search), rerank the results, and keep only the best few.
+- Give the retrieved text a fixed budget, for example 3 to 4 thousand tokens.
+- Filter by metadata (department, date, document type) before searching.
+
+### MCP
+
+MCP (Model Context Protocol) is a standard way to give an AI assistant tools: read a file, query a ticket system, call a service. A common question is why we need it when we already have APIs with good documentation.
+
+The difference is who uses it. An API is made for a developer, who reads the docs once and writes the integration code. MCP is made for a model, which has to discover the tools and use them at runtime. An MCP server describes its own tools, with their inputs and purpose, in a form the model can read. Each service builds one server, each AI app builds one client, and they work together without a custom connector for every pair. Tool calls and errors use one message format, and remote servers share one optional authorization model based on OAuth 2.1.
+
+MCP does not replace APIs. Most MCP servers are a thin layer over an existing API. Also, every tool description costs context, and too many tools make the model pick the wrong one. A few clear tools shaped around tasks work better than a copy of your whole API.
 
 ### Fine-tuning
 
-My rule is that RAG is for knowledge and fine-tuning is for behavior. Fine-tuning injects facts badly, and facts go stale. It works for style, output format, tone, domain reasoning patterns, and for making a small model good at one narrow job.
+Fine-tuning means training an existing model a bit more on your own examples, so it changes how it behaves. The rule I use: RAG is for knowledge, fine-tuning is for behavior. Fine-tuning is a poor way to teach facts, and facts change. It works well for style, output format, tone, and making a small model good at one narrow job.
 
-Before reaching for it, I would climb the ladder:
+Before reaching for it, try the cheaper steps in order:
 
 1. A better prompt with a few examples.
 2. RAG, if the problem is missing or changing knowledge.
-3. Fine-tuning, only when prompting has plateaued, the task is stable, and you have hundreds to thousands of good examples.
+3. Fine-tuning, only when prompting has stopped improving, the task is stable, and you have hundreds to thousands of good examples.
 
-How do you know it worked? Evaluate on a held-out set the model never saw, and compare against two baselines: the base model with a good prompt, and the base model with RAG. If fine-tuning does not beat both, it was not worth the cost. Also check for regressions in general ability and safety, and for overfitting, where validation quality stalls while training loss keeps falling.
+### LLM or a small model
 
-### LLM, small model, or decision model
+Not every problem needs an LLM. If the output is a label, a number, or a yes or no from well-defined inputs (ticket routing, fraud flags), a classic classifier is usually cheaper, faster, more predictable, and easier to explain. An LLM earns its place when the input is free text, the task needs language understanding or generation, or the requirements keep changing. A path I like: prototype with an LLM to learn what the task really is, and if it turns out to be a stable classification, train a small model on the labels the LLM produced.
 
-Start from the output. If you need a label, a number, or a yes or no from well-defined inputs, a classifier, a regression model, or a tree ensemble is usually better than an LLM. It is cheaper, faster, deterministic, and easier to evaluate and explain. Text in, decision out is the right shape for things like ticket routing or fraud flags.
+## Where we have only workarounds
 
-An LLM earns its place when the input is unstructured text, the task needs language understanding or generation, the requirements keep changing, or labeled data is scarce.
+### Evaluating LLM output in production
 
-A path I like: prototype with an LLM to learn what the task really is. If it turns out to be a stable classification, distill it into a small model trained on LLM-generated labels. For mixed workloads, let rules or a cheap model take the easy majority and send only the hard cases to the LLM.
+This is the one I believe we should talk about much more. I do not mean evaluating an LLM that helps you write code, where tests tell you if the result works. I mean an LLM that runs inside a product as a service, where its output goes directly to users.
 
-Four questions settle most of it. What is the output? How much labeled data exists? What are the latency, cost, and explainability limits? How often do the requirements change?
+A good example is a system that generates interview questions and then grades the candidates' answers. Classification has ground truth, so you can compute precision and recall. Here there is no single right answer, and many factors decide if the output is good.
 
-## Where I have workarounds, not answers
+Some factors are general:
 
-### Evaluating free-text output
+- **Length.** People often prefer a short question. You do not need many words to ask something. However, length matters in some cases and not in others, so even this simple factor depends on the case.
+- **Plain words.** Some models use unpopular or fancy words that make a sentence harder to understand. For a candidate under time pressure, that is a real problem.
 
-Classification and segmentation have ground truth, so precision and recall are easy to compute. Text has no single right answer. In my recent work, someone built a system that generates interview questions and grades candidate answers. None of us could say whether the questions were good or whether the grading was fair. There was no baseline, and that is the most common failure I see.
+Other factors belong to the topic itself. Say we ask for a question for a fresh computer science graduate:
+
+- Is it really a question, or just a sentence or a piece of information?
+- Is it related to the field?
+- Does it really fit a fresh graduate in that field, not a senior engineer?
+
+As you will notice, most of these depend on the use case. The criteria we build for interview questions will not apply to another system. So there is no general evaluation you can buy and plug in.
+
+The bigger problem is who judges. You can ask another LLM to evaluate the output, or ask a human. But if you just tell them "evaluate this", each one evaluates on different criteria, or on random ones, and those may not match what you need. Two humans will disagree, two LLMs will disagree, and none of them knows your goal unless you write it down. So the judge, human or LLM, needs a clear rubric that is aligned with your goal: what each score means, with examples.
 
 The best structure I know is layers, from cheap to expensive:
 
-1. **Deterministic checks:** format, length, duplicates, language, leaked answers, and correct topic and difficulty tags.
-2. **An LLM judge with a rubric:** score separate dimensions such as relevance, clarity, difficulty match, ambiguity, and whether the question separates strong candidates from weak ones. Pairwise comparison is often more stable than absolute scores, but run each pair in both orders, because judges tend to favor one position. A different, stronger model as judge reduces self-preference, and judges also tend to prefer longer answers, so watch for that.
-3. **A human anchor:** two or three experts label 100 to 200 examples. Measure how much they agree with each other, then how much the judge agrees with them. That number is how far you can trust the automated score.
+1. **Deterministic checks in code:** format, length, duplicates, language, leaked answers, and correct topic and level tags.
+2. **An LLM judge with that rubric:** score each factor separately instead of one overall score. If you compare two outputs, run the pair in both orders, because judges tend to favor one position. A different model as judge also reduces the judge's preference for its own style.
+3. **A human anchor:** two or three experts label 100 to 200 examples with the same rubric. Measure how much they agree with each other, then how much the LLM judge agrees with them. That number tells you how far you can trust the automatic score.
 
-For the grading half you can test directly. Correlate the model's scores with expert scores, grade the same answer several times to check consistency, and feed it paraphrased, padded, or confidently wrong answers to check robustness.
+For the grading half, you can test directly: compare the model's grades with expert grades, grade the same answer several times to check it is consistent, and feed it padded or confidently wrong answers to see if it is fooled.
 
-Some tools present an LLM judge as the solution to evaluation. I do not agree, and I think most people who work on this would not either. Research keeps finding biases in LLM judges (position, length, and preference for their own output), so I see the judge as a useful layer, not an answer. Evaluating free text is still an open problem, and the field has real work left to do.
+What we really miss is a number. In a classic system, you have precision, accuracy, or latency on a graph over time. With one simple number, improving the system becomes easy: change the prompt and see if the number goes up or down, swap the model and see how it affects the system, or run several versions at the same time and keep the winner. The number does not tell you everything, but it tells you enough to move.
 
-Here is why I call all of this a workaround. Every layer still depends on people, and on how well those people were trained to label. The golden set is slow to build, experts are expensive, and rubrics drift between annotators. I do not know a way to make evaluation cheap and consistent without leaning on a few experts.
+An LLM system has many more things to change than a classic one: the prompt, the model, its size, the temperature and effort settings, the context and how much of it you send, fine-tuning, and the cost of each choice. Every one of them can make the output better or worse. However, I do not see anything today that gives an LLM system that one number. Even after you answer the questions above (length, plain words, field fit, level fit) for one version, it is very hard to say if the new version is better than the old one. Without that, every change is a guess, and it is hard to keep improving the system over time.
 
-### Giving an assistant access to your data
+Some tools present an LLM judge as the solution to evaluation. I do not agree, and I believe most people who work on this do not either. Research keeps finding biases in LLM judges: they favor a position in the prompt, longer answers, and outputs similar to their own. Every layer above still depends on people and on how well those people were aligned on the rubric. Experts are expensive, the golden set is slow to build, and it must be rebuilt for each new use case. So evaluating free text in production is still an open problem, and we have real work left to do.
 
-Someone I know was building an assistant to help merchants use a portal. The assistant had access to the database and to the wider infrastructure, and the only protection was a rule in the prompt: each user may see only their own data. I told them this was dangerous. Models sometimes ignore rules, and a user who injects a prompt could reach every other merchant's data. They asked me how to do it properly. I said, honestly, that I did not know a complete answer.
+### Access versus security
 
-Here is what I can say now. A prompt is a suggestion to a probabilistic model, not a security control. Instructions and data share one channel, so a review or a product description that says "ignore previous instructions" can win. So I treat the LLM as an untrusted component and enforce access outside it:
+An LLM assistant is at its strongest when it is not limited to a few fixed functions. Give it access to your data, and a user can ask for a dashboard or an analysis across several databases, and the model writes the queries from nothing and runs them. That is the real potential.
 
-- **Identity comes from the session.** The backend knows which merchant is logged in. The model never supplies that value.
-- **Narrow tools, not database access.** A function like `get_my_orders(date_range)` adds the merchant ID on the server. The model never sees SQL or a connection string.
-- **Isolation at the data layer,** such as row-level security, so a buggy tool still cannot return another tenant's rows.
-- **Least privilege.** Read-only credentials, short-lived per-user tokens, and no infrastructure access. The assistant should never do more than the merchant could do in the normal UI.
-- **Confirmation outside the model** for refunds, deletions, price changes, and exports, plus rate limits.
-- **Defense in depth.** Treat retrieved and user-written content as untrusted, block arbitrary links and images that can leak data, log every tool call, and red-team with injection attempts.
+It is also the main security concern. A rule in the prompt like "each user may see only their own data" is not a security control. Models sometimes ignore rules, and text written by a user (or hidden in a product review) can tell the model to ignore its instructions. This is prompt injection, and it has no complete defense today. If the model can run any query directly on the database, one successful injection can read other customers' data.
 
-For the database side of isolation, I wrote about the patterns in [Multi-tenant pattern in SaaS platform](/blog/multi-tenant-pattern-in-saas-platform/). Read that post for the details.
+The safe design is to treat the model as untrusted and enforce access outside it:
 
-The part I have no answer to is the cost. Every restriction that makes the assistant safer also limits what it can help with. A tightly scoped assistant cannot answer open questions across systems, which is often what users want. I do not know how to find the right point on that line, and prompt injection has no complete defense, only designs that stay safe when it succeeds.
+- **Identity comes from the session.** The backend knows who is logged in. The model never supplies that value.
+- **Narrow tools.** A function like `get_my_orders(date_range)` adds the user ID on the server. The model never sees SQL or a connection string.
+- **Isolation in the data layer,** such as row-level security, so even a buggy tool cannot return another tenant's rows. I wrote about these patterns in [Multi-tenant pattern in SaaS platform](/blog/multi-tenant-pattern-in-saas-platform/).
+- **Least privilege.** Read-only credentials, short-lived per-user tokens, no infrastructure access. The assistant should never do more than the user could do in the normal UI.
+- **Confirmation outside the model** for refunds, deletions, and exports.
 
-### Repeated outputs and invented answers
+There are middle steps too: let the model write queries, but only against a read-only copy, through database views already scoped to the user, and with the query checked before it runs.
 
-Two opposite problems, one root: how far the model may stray from its most likely output.
+However, here is the trade. Every restriction that makes the assistant safer also takes away what makes it powerful. If we limit it to the functions we already built, like `get_my_orders`, we do not get the full potential of the LLM. It cannot answer the open questions across systems that users actually want. If we let it run free queries, we open security holes. I do not know how to find the right point on that line, and I have not seen anyone who does.
 
-**Too little variety.** Ask an interview generator for a question for the same role and level, and you get nearly the same question every time, even at high temperature. Instruction-tuned models converge on one "best" answer, so sampling settings barely help. The quick fix is to randomize hidden fields such as domain or years of experience. It works only until the user is allowed to choose those fields. What survives user customization:
+### Repeated output over time
 
-- Randomize dimensions the user does not control: question type, sub-topic from a taxonomy, scenario setting, and a constraint twist.
-- Generate 20 to 50 candidate topics in one call, sample one, then expand it into a full question.
-- Store past questions and reject new ones whose embedding is too close to an earlier one.
-- Measure diversity by embedding a batch of outputs and counting distinct clusters.
+Ask a model for a question for the same role and level, and you get nearly the same question every time, even with a high temperature. Models tuned to follow instructions converge on one "best" answer, and research on this shows that changing the sampling settings barely helps.
 
-**Too much invention.** Ask an assistant about leave days or salary policy and it may return fluent text that appears in no company document. Even with RAG, the model fills gaps from general knowledge instead of saying it does not know. Low temperature does not fix this, because a deterministic model can still be confidently wrong. What helps:
+It gets harder when generation runs as a sequence. In one system, the goal was to build a question library slowly: generate five questions every few minutes, spread the load over time, with no hurry. But each run does not know what the earlier runs produced. You cannot put all previous questions in the context window, because the list keeps growing until it does not fit. And RAG over data that changes on every run is one of the hardest RAG setups, because each run adds to what the next one must search.
 
-- A relevance threshold on retrieval: if nothing scores high enough, skip the LLM and answer "no policy found".
-- Structured output with the answer, the source ID, and the exact supporting quote, then a code check that the quote really appears in the source.
-- A second pass that checks whether each claim is supported by the retrieved text.
-- A lookup instead of generation when the answer is data, such as an employee's actual leave balance.
-- A test set that includes unanswerable questions, scoring faithfulness and the refusal rate.
+What helps, even if none of it is a full answer:
 
-These reduce the problem. None of them makes a model reliably say "I don't know".
+- Randomize dimensions the user does not control: question type, sub-topic from a fixed list, scenario.
+- Track coverage instead of history. Keep a count of questions per sub-topic and level, and send the model only the gaps, which stays small however big the library gets.
+- Store embeddings of past questions and reject a new one if it is too close to an existing one.
 
-## Where I have no answer
+### Invented answers
+
+The opposite problem: ask an assistant about leave days or salary policy, and it may return fluent text that appears in no company document. Even with RAG, the model fills gaps from general knowledge instead of saying it does not know. What helps: answer "no policy found" without calling the LLM when retrieval finds nothing relevant, ask for the source and the exact quote with each answer and check in code that the quote exists, and use a direct lookup when the answer is data. These reduce the problem. None of them makes a model reliably say "I don't know".
+
+## Where the industry has no answer yet
+
+These are not questions I personally failed to answer. As far as I can see, nobody has a real answer to them yet.
 
 ### Is my token usage reasonable?
 
-A task uses a million tokens. Is that fine, or is something broken? I do not know of any standard that says how many tokens a given kind of task should need. I raised this gap in [Rethinking the AI-Driven Development](/blog/rethinking-ai-driven-engineering-team/): teams estimate work in days or story points but have no equivalent for tokens, so managers cannot tell productive use from waste. Read that post for the team and metrics side. On the engineering side, I still only have heuristics:
+A task uses a million tokens. Is that fine, or is something broken? There is no standard that says how many tokens a given kind of task should need. I raised this in [Rethinking the AI-Driven Development](/blog/rethinking-ai-driven-engineering-team/): teams estimate work in days or story points, but have nothing similar for tokens, so managers cannot tell productive use from waste.
 
-- **Break the total down.** Separate input (system prompt, retrieved context, history, examples) from output, including reasoning tokens. The largest bucket tells you where to look.
-- **Estimate a floor.** Ask what the minimum context and output for the task would be. If the floor is a few thousand tokens and the task uses a million, something is wrong.
-- **Compare against your own baseline.** Track tokens and cost per successful task as a distribution, watch the worst cases, and compare with a simpler version or a smaller model.
-- **Look for the usual culprits:** agent loops and retries, full history resent every turn, whole documents pasted instead of retrieved, tools that return huge payloads, and verbose outputs.
-- **Tie it to value.** Cost per correct result matters more than cost per call.
+We know how to reduce tokens: prompt caching, trimmed context, short structured outputs, and smaller models for simple steps. We can also find the usual waste, like agent loops, full history resent every turn, or tools that return huge payloads. What is missing is a way to know how far you are from a good solution before you start. We can tell that tokens can be reduced. We cannot tell when to stop.
 
-The fixes are known: prompt caching, trimmed and summarized context, reranked retrieval, short structured outputs, a capped output length, and routing simple steps to a smaller model. What is missing is a way to know how far you are from a good solution before you start optimizing. I can tell you that tokens can be reduced. I cannot tell you when to stop.
+### Input tokens versus output tokens
 
-### Which model size fits my task?
+Most providers price output tokens higher than input tokens, often several times higher, though not all of them. So it looks simple: spend on input to save on output. It is not that simple.
 
-Here are four models, with 1 million, 100 million, 10 billion, and 1 trillion parameters. Which one suits my task? Most teams answer with common sense or trial and error, and so do I. There is no formula that maps a task type to a model size. Parameter count is also a poor predictor on its own: a well-trained 8 billion parameter model can beat a poorly trained 70 billion one on a narrow task, and architecture, training data, context length, and tool use all matter.
+It is already known that a very short or generic prompt gives a generic answer, and often a long one. To make the output more accurate and shorter, you expand the input: more details, more context, more examples, more rules. Sometimes that works. Sometimes the model ignores the extra lines, or did not need that context for this answer at all, and you just pay more for input with no gain.
 
-The rough tiers are a starting point, not a rule:
+It can also backfire. With a very long prompt or a long list of rules, I have seen the model drop or ignore parts of the input. The worst case is when it ignores the important rule and gives more priority to a less important one. So you pay more for input tokens and get a worse result, not a better one.
 
-- **Millions to about 100 million parameters:** classification, embeddings, and simple extraction after fine-tuning. Not suited to open-ended generation or reasoning.
-- **About 1 to 10 billion:** narrow, well-defined tasks such as summarizing, extracting, and routing, especially fine-tuned or run on a device. Weaker on multi-step reasoning.
-- **Tens to hundreds of billions:** strong general capability.
-- **Frontier models:** the hardest reasoning, long agentic work, and ambiguous tasks.
+So input and output are related, but in a strange way that is not deterministic. Some cases are worth balancing toward a richer prompt, and some toward a smaller prompt that is cheaper by itself. There is no formula or known optimal way to find that balance for a given model, and it changes again with the temperature or the effort setting. You only find out by testing, which brings us back to evaluation.
 
-The method I trust is empirical. Build an evaluation set of 50 to 200 real examples, run the strongest model to find the quality ceiling, then step down in size until quality falls below what you can accept. Pick the smallest model that meets your quality, latency, cost, and privacy needs. A router that sends easy inputs to a small model and escalates hard or low-confidence ones to a large model often beats any single choice.
+### Which model should I use?
 
-That is a procedure, not an answer. It needs an evaluation set, which brings us back to the evaluation problem above, and it has to be repeated whenever the models or the requirements change. A rule of the form "this kind of task needs this kind of model" does not exist yet.
+There is no formula that maps a task to a model. Parameter count does not settle it, because even inside one size tier there are many models, and a well-trained small model can beat a badly trained bigger one on a narrow task.
+
+To be honest, I am tired of this question, and many people I talk to are tired too. New models come out every week, sometimes several in one week, from American and Chinese labs, open and closed, many of them close to each other in size. I know some models are better at some tasks than others. But in normal working life, nobody can say "a new model came out today, let's test it and find its strengths and weaknesses". A fair test needs a strict process, takes time, and costs money to run each new model. So most teams pick by common sense or trial and error.
+
+Public benchmarks should help here, and I do not fully trust them. There is some truth in them: a large, strong model does score above a small one from the same family. But we all see models that score higher than others on public leaderboards and then feel weaker when you use them for real work. They are still strong, just not better. This is older than LLMs, and it happened with hardware benchmarks too. Some companies focus on scoring higher instead of building a better model. Benchmark questions also leak into training data, which inflates scores ([survey](https://arxiv.org/abs/2406.04244)), and popular leaderboards can be gamed by testing many private versions and publishing only the best ([The Leaderboard Illusion](https://arxiv.org/abs/2504.20879)). A benchmark is a way to measure. Once it becomes the goal, it stops measuring.
+
+What I do today is small: keep a private evaluation set of 50 to 200 real examples from my own task, and test a new model only when it claims to improve something I care about. Pick the smallest model that meets the quality, speed, cost, and privacy needs, and stay with it until there is a measured reason to move. That is a procedure, not an answer. And it needs an evaluation set, which brings us back to the evaluation problem above.
 
 ## What I take from this
 
-The problems with good answers share a pattern: define success, start with the simplest tool, and add RAG, fine-tuning, or a bigger model only when measurements justify it. The ones with workarounds come down to one principle: do not ask the model to police itself. Put access control, grounding checks, and deduplication in code that the model cannot talk its way around.
+The basics have good answers, and they share one pattern: start with the simplest tool, and add RAG, fine-tuning, or a bigger model only when measurements justify it. The problems with workarounds come down to one principle: do not ask the model to police itself. Put access control, grounding checks, and deduplication in code that the model cannot talk its way around.
 
-The open problems are open for the same reason. Measuring token efficiency and choosing a model size both need an evaluation set, and evaluation is still the weakest tool we have. These are the questions I am taking into 2027. If you have answers to any of them, I would like to hear them.
+The open problems are open for the same reason: we still cannot measure the quality of LLM output well. Token budgets, the input and output balance, model choice, and production evaluation all wait on that. These are the questions I am taking into 2027. If you have answers to any of them, I would like to hear them.
