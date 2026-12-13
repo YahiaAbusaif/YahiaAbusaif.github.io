@@ -13,7 +13,7 @@ In 2026, building with LLMs became normal engineering work. Adding RAG to a prod
 
 These are also the questions you will meet most when you work with LLMs or interview for a role that touches them. What is a context window? What is RAG, and will it fill the context? Why do we need MCP when we have APIs? When should you fine-tune? And do you need an LLM at all?
 
-This post covers only the part with good answers. The harder part, like evaluating the output, security, and choosing a model, is in [The LLM challenges we are taking into 2027](/blog/llm-recap-2026/).
+This post covers only the part with good answers. The harder part, like evaluating the output, security, and choosing a model, is in [The LLM challenges we are taking into 2027](/blog/the-llm-challenges-we-are-taking-into-2027/).
 
 ## The context window
 
@@ -56,8 +56,8 @@ Not every problem needs a full LLM. If the output is a label, a number, or a yes
 
 A rule of thumb we used at Microsoft: an LLM can do anything a small model can do. So if the question is "can machine learning solve this at all?", try an LLM first as a proof of concept. If the output is good, you can then train a small model on the LLM's labels to cut the cost. If the output is bad, you did not spend much time or effort, and you learned early that a small model is unlikely to solve it either.
 
-There is also a middle option. Some models, like [Jev AI](https://jevai.net/), are built to read free text, even long text, but return only structured output for classification, scoring, and routing: a single number, a decision, true or false. They are much cheaper and faster than a normal LLM, and unlike a classic classifier they do not need a fixed set of inputs. Their limit is on the output side. One practice I saw: in a [software factory](/blog/llm-recap-2026/#software-factories) that uses many models, such a model chooses the model before the task starts. Instead of running a big model and burning tokens, you give the small one the task, the options, and the criteria, and it returns one value, the model to use.
+There is also a middle option. Some models, like [Jev AI](https://jevai.net/), are built to read free text, even long text, but return only structured output for classification, scoring, and routing: a single number, a decision, true or false. They are much cheaper and faster than a normal LLM, and unlike a classic classifier they do not need a fixed set of inputs. Their limit is on the output side. One practice I saw: in a [software factory](/blog/the-llm-challenges-we-are-taking-into-2027/#software-factories) that uses many models, such a model chooses the model before the task starts. Instead of running a big model and burning tokens, you give the small one the task, the options, and the criteria, and it returns one value, the model to use.
 
 ## What I take from this
 
-These topics share one pattern: start with the simplest tool, and add RAG, fine-tuning, or a bigger model only when measurements justify it. The word "measurements" is where the easy part ends, because measuring the quality of LLM output is still an open problem. I wrote about that and the other open ones in [The LLM challenges we are taking into 2027](/blog/llm-recap-2026/).
+These topics share one pattern: start with the simplest tool, and add RAG, fine-tuning, or a bigger model only when measurements justify it. The word "measurements" is where the easy part ends, because measuring the quality of LLM output is still an open problem. I wrote about that and the other open ones in [The LLM challenges we are taking into 2027](/blog/the-llm-challenges-we-are-taking-into-2027/).
