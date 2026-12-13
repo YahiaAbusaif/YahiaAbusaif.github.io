@@ -1,7 +1,7 @@
 ---
-title: '2026 LLM recap: the challenges that still remain'
-date: '2026-12-12'
-description: "My 2026 LLM recap: the problems where we have only workarounds, like evaluation and access control, and the ones the industry has not solved yet."
+title: 'The LLM challenges we are taking into 2027'
+date: '2026-12-13'
+description: "What 2026 left open with LLMs: the problems where we have only workarounds, like evaluation and access control, and the ones the industry has not solved yet."
 tags:
 - AI
 - English
@@ -9,7 +9,7 @@ tags:
 - Problem-Solving
 ---
 
-In 2026, building with LLMs became normal engineering work. The basics, like RAG, MCP, and fine-tuning, have good answers now, and I explained them in [LLM basics every software engineer should know](/blog/llm-basics-every-software-engineer-should-know/).
+In 2026, building with LLMs became normal engineering work. The basics, like RAG, MCP, and fine-tuning, have good answers now, and I explained them in [RAG, MCP, and fine-tuning: the LLM basics every software engineer should know](/blog/llm-basics-every-software-engineer-should-know/).
 
 However, once an LLM runs in production as a service, the hard questions start. Is this output actually good? How much should the model be allowed to see and do? Why did this task cost a million tokens? Which of the many models released this month should we use? For most of these we have workarounds at best, and for some, the industry has no answer at all yet.
 

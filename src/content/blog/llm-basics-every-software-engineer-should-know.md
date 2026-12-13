@@ -1,6 +1,6 @@
 ---
-title: 'LLM basics every software engineer should know'
-date: '2026-12-13'
+title: 'RAG, MCP, and fine-tuning: the LLM basics every software engineer should know'
+date: '2026-12-12'
 description: "The context window, RAG, MCP, fine-tuning, and when a small model is enough, explained in plain words for software engineers."
 tags:
 - AI
@@ -13,7 +13,7 @@ In 2026, building with LLMs became normal engineering work. Adding RAG to a prod
 
 These are also the questions you will meet most when you work with LLMs or interview for a role that touches them. What is a context window? What is RAG, and will it fill the context? Why do we need MCP when we have APIs? When should you fine-tune? And do you need an LLM at all?
 
-This post covers only the part with good answers. The harder part, like evaluating the output, security, and choosing a model, is in [2026 LLM recap: the challenges that still remain](/blog/llm-recap-2026/).
+This post covers only the part with good answers. The harder part, like evaluating the output, security, and choosing a model, is in [The LLM challenges we are taking into 2027](/blog/llm-recap-2026/).
 
 ## The context window
 
@@ -60,4 +60,4 @@ There is also a middle option. Some models, like [Jev AI](https://jevai.net/), a
 
 ## What I take from this
 
-These topics share one pattern: start with the simplest tool, and add RAG, fine-tuning, or a bigger model only when measurements justify it. The word "measurements" is where the easy part ends, because measuring the quality of LLM output is still an open problem. I wrote about that and the other open ones in [2026 LLM recap: the challenges that still remain](/blog/llm-recap-2026/).
+These topics share one pattern: start with the simplest tool, and add RAG, fine-tuning, or a bigger model only when measurements justify it. The word "measurements" is where the easy part ends, because measuring the quality of LLM output is still an open problem. I wrote about that and the other open ones in [The LLM challenges we are taking into 2027](/blog/llm-recap-2026/).
