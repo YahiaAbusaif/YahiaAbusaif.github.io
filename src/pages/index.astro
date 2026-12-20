@@ -109,12 +109,10 @@ const latest = (await getPosts()).slice(0, 6);
         </h3>
         <p class="visually-hidden">Aug 2025 – Present · contract</p>
         <ul>
-          <li>Fixed findings from a pentest and raised the security bar, with new layers for reset password, OTP, login, and the checks around them.</li>
-          <li>
-            Enhanced order file management, payment plans, order reporting, validations, and
-            supplier setup. Introduced retry logic in the notification engine, plus notifications
-            and alerts. Also reviewed other engineers' code.
-          </li>
+          <li>Fixed security findings, including a pentest finding: moved JWT signing to RS256 keys with a shorter token lifetime, added rate limiting, security headers and hardened cookies, and made API definitions opt-in across three services.</li>
+          <li>Reworked password reset and login across the stack: OTP-protected reset for merchants, suppliers and staff that does not reveal whether an account exists, password plus OTP login for merchants, and a voice call check for logins from new devices.</li>
+          <li>Built multi-file order management, several payment plans per supplier with per-plan commission, automatic retry for failed email and SMS notifications, and supplier bank and contact validation.</li>
+          <li>Reviewed teammates' code across the stack, including pentest fixes from other engineers.</li>
         </ul>
       </div>
     </article>
@@ -133,33 +131,16 @@ const latest = (await getPosts()).slice(0, 6);
         <p class="visually-hidden">Nov 2025 – Nov 2026</p>
         <ul>
           <li>
-            <strong>Platform from nothing:</strong> Took the platform from the business need to a running
-            product. Reviewed the business plan and model with the business team to shape scope and timeline,
-            drafted the high-level architecture and worked it through with a senior architect, and set up the
-            AWS CDK infrastructure with the team: database, streams, queues, alarms, logs, and secrets.
+            <strong>Platform from nothing:</strong> Took a multi-tenant platform from the business need to a running product: shaped scope and timeline with the business team, drafted the high-level architecture with a senior architect, and set up the AWS CDK infrastructure with the team.
           </li>
           <li>
-            <strong>Identity and access:</strong> Designed and built the identity service end to end, on the
-            frontend, backend, and infrastructure: sign-up and onboarding, login, JWT access and refresh tokens,
-            sessions, password reset, OTP, login history, invitations, Google and Microsoft sign-in, and
-            multi-tenant RBAC with row-level security.
+            <strong>Identity and access:</strong> Designed and built a multi-tenant identity service covering sign-up and onboarding, sign-in, sessions, password reset, OTP, login and device history, and role-based access with row-level security.
           </li>
           <li>
-            <strong>Product:</strong> Designed and shipped the content service (articles, videos, and courses)
-            and one-to-one career sessions with calendar, reminders, and feedback. Built the student profile with
-            the team, including claims, vector embeddings, AI generation, and anti-web-scraping.
+            <strong>Product:</strong> Designed and shipped the content service and one-to-one career sessions, and built the student profile with the team, including vector embeddings and AI generation.
           </li>
           <li>
-            <strong>Two pods:</strong> Worked across both pods, the new platform and a legacy product split into
-            more than 10 per-tenant branches, and led each at different stages. Mentored the junior engineers on
-            the legacy product until they could run it themselves, and guided the engineer who moved its branches
-            to one CI/CD pipeline, from the plan to how we validated it. The older product and the new platform
-            together support 40k+ users across multiple tenants.
-          </li>
-          <li>
-            <strong>Engineering practice:</strong> Introduced the design-document practice and wrote how the team
-            ships, from a ticket through review to staging and production. Reviewed designs and code, and added
-            Snyk and Trivy security checks next to Sentry and CloudWatch alarms.
+            <strong>Two pods and practice:</strong> Led the new platform and a legacy product at different stages. On the legacy product, mentored the junior engineers and guided its move from a branch per tenant (10+) to a single CI/CD pipeline. Introduced the design-document practice and added Snyk and Trivy checks. Together the products support 40k+ users.
           </li>
         </ul>
       </div>
