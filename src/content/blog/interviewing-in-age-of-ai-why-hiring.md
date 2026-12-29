@@ -1,6 +1,7 @@
 ---
 title: Interviewing in the Age of AI
 date: '2025-07-10'
+section: ai
 description: "AI changed how people apply and how companies screen. Why old interview methods no longer find the right people, and what should change."
 tags:
 - AI

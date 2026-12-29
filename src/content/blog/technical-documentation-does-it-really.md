@@ -1,6 +1,7 @@
 ---
 title: Let the Docs Do the Talking
 date: '2024-01-12'
+section: engineering
 description: "Why written documents beat chats and meetings for team communication, when to write one, and what makes a document good."
 tags:
 - English

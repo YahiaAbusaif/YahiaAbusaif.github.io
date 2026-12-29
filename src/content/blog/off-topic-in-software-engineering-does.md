@@ -1,6 +1,7 @@
 ---
 title: Off-Topic in Software Engineering
 date: '2025-07-04'
+section: career
 description: "Why topics that look off-topic for your daily work, like how the internet or an OS works, still pay off later in your career."
 tags:
 - Design-Principles

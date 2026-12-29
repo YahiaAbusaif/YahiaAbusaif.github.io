@@ -1,6 +1,7 @@
 ---
 title: 'Code structure when AI writes most of the code: what still earns its keep'
 date: '2026-11-28'
+section: ai
 description: >-
   AI writes more of our code now, so people ask if old practices still matter. DRY,
   monorepos, layers, and the rest here are examples of that review, not a full map

@@ -1,6 +1,7 @@
 ---
 title: Rethinking the AI-Driven Development
 date: '2026-08-15'
+section: ai
 description: "Buying AI tools is not enough. How an engineering team's process, reviews, and estimates need to change when AI writes much of the code."
 tags:
 - AI

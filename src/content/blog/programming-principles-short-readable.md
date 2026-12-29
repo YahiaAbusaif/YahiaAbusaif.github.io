@@ -1,6 +1,7 @@
 ---
 title: 'Programming Principles: Short readable function -> better Debugging'
 date: '2025-10-24'
+section: engineering
 description: "Short, focused functions are the simplest principle to apply, and they make code easier to read, reuse, and debug."
 tags:
 - Design-Principles

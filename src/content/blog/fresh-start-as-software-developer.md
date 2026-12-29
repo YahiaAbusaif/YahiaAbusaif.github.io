@@ -1,6 +1,7 @@
 ---
 title: Starting Your Career
 date: '2024-07-05'
+section: career
 description: "What a new software developer should learn early: OOP, design patterns, SOLID, legacy code, teamwork, testing, and how teams deliver."
 tags:
 - English

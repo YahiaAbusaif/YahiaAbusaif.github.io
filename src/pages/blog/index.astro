@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Contents from '../../components/Contents.astro';
-import { getPosts } from '../../lib/posts';
+import { getPosts, sections } from '../../lib/posts';
 
 const posts = await getPosts();
 ---
@@ -17,5 +17,38 @@ const posts = await getPosts();
       <p class="byline">Notes on engineering, process, and the work around the code.</p>
     </div>
   </header>
-  <Contents posts={posts} showExcerpt />
+  <nav class="topics" aria-label="Filter essays by topic" data-topics hidden>
+    <a href="/blog/" data-topic="">All <sup>{posts.length}</sup></a>
+    {sections.map((s) => (
+      <a href={`/blog/?topic=${s.id}`} data-topic={s.id}>
+        {s.label} <sup>{posts.filter((p) => p.data.section === s.id).length}</sup>
+      </a>
+    ))}
+  </nav>
+  <p class="tag-note" data-tag-note hidden>
+    Tagged <strong data-tag-name></strong>. <a href="/blog/">Show all essays</a>
+  </p>
+  <Contents posts={posts} showExcerpt showTags />
 </Base>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const topic = params.get('topic') ?? '';
+  const tag = params.get('tag') ?? '';
+
+  document.querySelectorAll<HTMLElement>('.contents > li').forEach((li) => {
+    li.hidden =
+      (topic !== '' && li.dataset.topic !== topic) || (tag !== '' && !li.dataset.tags!.split(' ').includes(tag));
+  });
+
+  const nav = document.querySelector<HTMLElement>('[data-topics]')!;
+  nav.hidden = false;
+  nav.querySelectorAll('a').forEach((a) => {
+    if (!tag && a.dataset.topic === topic) a.setAttribute('aria-current', 'true');
+  });
+
+  if (tag) {
+    document.querySelector<HTMLElement>('[data-tag-note]')!.hidden = false;
+    document.querySelector('[data-tag-name]')!.textContent = tag.replaceAll('-', ' ');
+  }
+</script>

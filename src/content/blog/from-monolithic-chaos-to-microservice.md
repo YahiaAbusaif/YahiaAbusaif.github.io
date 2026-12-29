@@ -1,6 +1,7 @@
 ---
 title: From Monolithic Chaos to Microservice Over-Engineering
 date: '2025-11-10'
+section: engineering
 description: "Monolith or microservices: the real problems each one solves and creates, and why good engineering matters more than the architecture label."
 tags:
 - Design-Principles

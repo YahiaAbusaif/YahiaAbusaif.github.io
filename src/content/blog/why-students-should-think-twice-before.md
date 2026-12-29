@@ -1,6 +1,7 @@
 ---
 title: Why Students Should Think Twice Before Overusing AI Tools in College
 date: '2025-06-22'
+section: ai
 description: "Why students should not lean on AI tools in college: the point is to learn, AI is not always right, and private code must stay private."
 tags:
 - AI

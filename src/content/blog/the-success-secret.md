@@ -1,6 +1,7 @@
 ---
 title: The Success Secret
 date: '2022-09-18'
+section: off-topic
 description: "Why most advice on success is survivorship bias, and why there is no single secret that works for everyone."
 tags:
 - English

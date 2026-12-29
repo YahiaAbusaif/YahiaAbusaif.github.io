@@ -1,6 +1,7 @@
 ---
 title: Authentication Tokens
 date: '2022-09-08'
+section: engineering
 description: "How authentication tokens work after login: sessions versus tokens, what a token holds, how to revoke it, and the main token types."
 tags:
 - English

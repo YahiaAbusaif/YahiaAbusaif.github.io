@@ -1,6 +1,7 @@
 ---
 title: Assume Breach
 date: '2023-02-20'
+section: engineering
 description: "Assume Breach is a security mindset: plan for the attacker who already got in, and ask the questions that limit the damage."
 tags:
 - English

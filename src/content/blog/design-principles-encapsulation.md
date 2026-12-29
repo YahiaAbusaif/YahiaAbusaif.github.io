@@ -1,6 +1,7 @@
 ---
 title: 'Design Principles: Encapsulation'
 date: '2022-10-14'
+section: engineering
 description: "Encapsulation in one idea: keep the code that changes away from the code that does not, and future changes get easier."
 tags:
 - Design-Principles

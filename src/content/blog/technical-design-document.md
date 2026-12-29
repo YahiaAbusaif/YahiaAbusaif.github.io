@@ -1,6 +1,7 @@
 ---
 title: Technical Design Document
 date: '2025-09-01'
+section: engineering
 description: "Why every developer should write a technical design document, and the three sections a good one needs: the problem, the solution, and the plan."
 tags:
 - Design-Principles

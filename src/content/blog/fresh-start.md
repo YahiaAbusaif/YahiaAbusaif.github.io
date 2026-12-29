@@ -1,6 +1,7 @@
 ---
 title: Fresh Start
 date: '2022-08-24'
+section: off-topic
 description: "Why I started this blog, a little about me, and what I plan to write about."
 tags:
 - English

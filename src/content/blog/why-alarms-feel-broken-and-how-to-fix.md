@@ -1,6 +1,7 @@
 ---
 title: Why Alarms Feel Broken and How to Fix Them
 date: '2025-06-01'
+section: engineering
 description: "Why alarms frustrate both managers and on-call engineers, and practical rules for priority levels that make alerts useful again."
 tags:
 - English

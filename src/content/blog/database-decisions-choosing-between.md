@@ -1,6 +1,7 @@
 ---
 title: Choosing Between Relational, Document, and Graph Models
 date: '2024-10-05'
+section: engineering
 description: "How to choose between relational, document, and graph databases, with the questions to ask about your data and access patterns."
 tags:
 - Design-Principles

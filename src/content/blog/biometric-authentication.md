@@ -1,6 +1,7 @@
 ---
 title: Biometric Authentication
 date: '2022-10-08'
+section: engineering
 description: "How fingerprint login works on phones, why it is safer than face or voice, and how online services use it without storing your fingerprint."
 tags:
 - English

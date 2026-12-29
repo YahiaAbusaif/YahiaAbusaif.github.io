@@ -1,6 +1,7 @@
 ---
 title: The Art of Effective Business Communication
 date: '2024-01-02'
+section: engineering
 description: "How a business can talk to its users through notifications, messages, and email, and how to measure what works with A/B testing."
 tags:
 - Data-analysis

@@ -1,6 +1,7 @@
 ---
 title: 'RAG, MCP, and fine-tuning: the LLM basics every software engineer should know'
 date: '2026-12-12'
+section: ai
 description: "The context window, RAG, MCP, fine-tuning, and when a small model is enough, explained in plain words for software engineers."
 tags:
 - AI

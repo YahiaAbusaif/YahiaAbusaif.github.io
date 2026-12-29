@@ -1,6 +1,7 @@
 ---
 title: The Power of MVP
 date: '2025-01-02'
+section: engineering
 description: "What an MVP is, the problems it solves, how to decide what goes in it, and when an MVP is the wrong choice."
 tags:
 - English

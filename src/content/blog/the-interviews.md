@@ -1,6 +1,7 @@
 ---
 title: 'What I Learned From Running Technical Interviews'
 date: '2023-07-02'
+section: career
 description: "What I learned from running technical interviews: how candidates are judged, the common mistakes, and how to prepare."
 tags:
 - English

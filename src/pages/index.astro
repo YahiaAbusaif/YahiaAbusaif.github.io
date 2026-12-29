@@ -109,7 +109,7 @@ const latest = (await getPosts()).slice(0, 6);
         </h3>
         <p class="visually-hidden">Aug 2025 – Present · contract</p>
         <ul>
-          <li>Fixed security findings, including a pentest finding: moved JWT signing to RS256 keys with a shorter token lifetime, added rate limiting, security headers and hardened cookies, and made API definitions opt-in across three services.</li>
+          <li>Fixed security findings, including pentest findings: moved JWT signing to RS256 keys with a shorter token lifetime, added rate limiting, security headers and hardened cookies, and made API definitions opt-in across three services.</li>
           <li>Reworked password reset and login across the stack: OTP-protected reset for merchants, suppliers and staff that does not reveal whether an account exists, password plus OTP login for merchants, and a voice call check for logins from new devices.</li>
           <li>Built multi-file order management, several payment plans per supplier with per-plan commission, automatic retry for failed email and SMS notifications, and supplier bank and contact validation.</li>
           <li>Reviewed teammates' code across the stack, including pentest fixes from other engineers.</li>

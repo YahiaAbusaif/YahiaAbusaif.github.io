@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, getPosts, type BlogPost } from '../../lib/posts';
+import { displayTags, formatDate, getPosts, sections, tagLabel, type BlogPost } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,7 +17,8 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const displayTags = post.data.tags.filter((tag) => tag !== 'English');
+const tags = displayTags(post);
+const section = sections.find((s) => s.id === post.data.section)!;
 ---
 
 <Base
@@ -31,7 +32,16 @@ const displayTags = post.data.tags.filter((tag) => tag !== 'English');
       <p class="folio">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       </p>
-      {displayTags.length > 0 && <p class="tags">{displayTags.join(', ')}</p>}
+      <p class="tags">
+        <a href={`/blog/?topic=${section.id}`}>{section.label}</a>
+      </p>
+      {tags.length > 0 && (
+        <p class="tags">
+          {tags.map((tag, i) => (
+            <Fragment>{i > 0 && ', '}<a href={`/blog/?tag=${tag}`}>{tagLabel(tag)}</a></Fragment>
+          ))}
+        </p>
+      )}
     </aside>
     <div>
       <header class="post-hero">

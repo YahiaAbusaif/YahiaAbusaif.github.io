@@ -1,6 +1,7 @@
 ---
 title: 'The LLM challenges we are taking into 2027'
 date: '2026-12-13'
+section: ai
 description: "What 2026 left open with LLMs: the problems where we have only workarounds, like evaluation and access control, and the ones the industry has not solved yet."
 tags:
 - AI

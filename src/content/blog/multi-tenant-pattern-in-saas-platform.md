@@ -1,6 +1,7 @@
 ---
 title: Multi-tenant pattern in SaaS platform
 date: '2026-07-20'
+section: engineering
 description: "Three ways to isolate tenant data in a SaaS platform, their trade-offs, how to handle shared data, and when multi-tenancy is the wrong choice."
 tags:
 - Design-Principles
