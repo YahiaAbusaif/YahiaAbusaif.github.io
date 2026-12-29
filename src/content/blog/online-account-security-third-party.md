@@ -1,7 +1,7 @@
 ---
 title: Third Party Authentication
 date: '2022-09-23'
-section: engineering
+section: security
 description: "How third-party sign-in like Google works, who does what in the flow, and the trade-offs for users and for the application."
 tags:
 - English

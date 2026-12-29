@@ -5,6 +5,7 @@ export type BlogPost = CollectionEntry<'blog'>;
 export const sections = [
   { id: 'ai', label: 'AI' },
   { id: 'engineering', label: 'Engineering' },
+  { id: 'security', label: 'Security' },
   { id: 'career', label: 'Career advice' },
   { id: 'off-topic', label: 'Off topic' },
 ] as const;
