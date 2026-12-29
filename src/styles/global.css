@@ -1120,3 +1120,70 @@ html.dark .theme-toggle .icon-moon {
 .tags a:hover {
   color: var(--accent);
 }
+
+.skills {
+  list-style: none;
+  counter-reset: skill;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.skills > li {
+  counter-increment: skill;
+  position: relative;
+  padding: 1.35rem 0 1.5rem 3.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills > li::before {
+  content: counter(skill, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.45rem;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.skills h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.skills h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.skills h2 a:hover {
+  color: var(--accent);
+}
+
+.skills p {
+  margin: 0 0 0.7rem;
+}
+
+.skills ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.skills .skill-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.skill-meta a {
+  color: var(--accent);
+}

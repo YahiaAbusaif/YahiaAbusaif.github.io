@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { skills } from '../../lib/skills';
+---
+
+<Base
+  title="AI skills — Yahia Ali Abusaif"
+  description="Open source skills for AI assistants, built by Yahia Abusaif."
+  current="skills"
+>
+  <header class="chapter">
+    <div>
+      <h1>AI skills</h1>
+      <p class="byline">Skills I build so an AI assistant can do a whole job, not only answer a question.</p>
+    </div>
+  </header>
+  <ol class="skills">
+    {skills.map((skill) => (
+      <li>
+        <h2><a href={skill.repo} target="_blank" rel="noreferrer">{skill.name}</a></h2>
+        <p>{skill.summary}</p>
+        <ul>
+          {skill.points.map((point) => <li>{point}</li>)}
+        </ul>
+        <p class="skill-meta">
+          <span>{skill.tags.join(' · ')}</span>
+          <a href={skill.repo} target="_blank" rel="noreferrer">View on GitHub</a>
+        </p>
+      </li>
+    ))}
+  </ol>
+</Base>

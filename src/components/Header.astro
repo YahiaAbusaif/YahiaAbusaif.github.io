@@ -2,7 +2,7 @@
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
-  current?: 'home' | 'blog';
+  current?: 'home' | 'blog' | 'skills';
 }
 
 const { current } = Astro.props;
@@ -14,6 +14,7 @@ const { current } = Astro.props;
   <nav class="nav" aria-label="Primary">
     <a href="/" aria-current={current === 'home' ? 'page' : undefined}>Home</a>
     <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Essays</a>
+    <a href="/skills/" aria-current={current === 'skills' ? 'page' : undefined}>AI skills</a>
     <a href="/#experience">Experience</a>
     <ThemeToggle />
   </nav>
