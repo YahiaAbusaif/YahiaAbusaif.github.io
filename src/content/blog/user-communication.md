@@ -5,7 +5,6 @@ section: engineering
 description: "How a business can talk to its users through notifications, messages, and email, and how to measure what works with A/B testing."
 tags:
 - Data-analysis
-- Design-Principles
 - English
 - General
 sourceUrl: https://yaaabuthoughts.blogspot.com/2024/01/user-communication.html

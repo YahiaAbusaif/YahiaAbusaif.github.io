@@ -7,6 +7,7 @@ tags:
 - English
 - General
 - Programming
+- Self-Improvement
 sourceUrl: https://yaaabuthoughts.blogspot.com/2024/07/fresh-start-as-software-developer.html
 ---
 

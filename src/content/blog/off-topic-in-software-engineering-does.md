@@ -4,7 +4,7 @@ date: '2025-07-04'
 section: career
 description: "Why topics that look off-topic for your daily work, like how the internet or an OS works, still pay off later in your career."
 tags:
-- Design-Principles
+- Self-Improvement
 - English
 - Programming
 sourceUrl: https://yaaabuthoughts.blogspot.com/2025/07/off-topic-in-software-engineering-does.html
