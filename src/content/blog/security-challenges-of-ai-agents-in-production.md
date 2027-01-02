@@ -1,7 +1,7 @@
 ---
 title: 'Security challenges of AI agents in production'
 date: '2027-01-02'
-section: security
+section: ai
 description: "What gets risky when an AI agent can reach the database, email and actions: the issues, what we can do today, and what is still open."
 tags:
 - AI
